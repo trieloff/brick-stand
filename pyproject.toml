@@ -1,0 +1,18 @@
+[project]
+name = "brick-stand"
+version = "2.0.0"
+description = "Parametric tenting brick for the ZSA Voyager, with room for its Navigator"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "build123d>=0.15,<0.16",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-xdist>=3", "trimesh>=4", "numpy", "scipy", "shapely>=2", "networkx", "rtree", "manifold3d"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-n auto"

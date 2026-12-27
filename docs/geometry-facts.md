@@ -1,93 +1,62 @@
-# Geometry facts (extracted from reference STLs)
+# Geometry facts
 
-All in millimeters, in the **Voyager-left-half local frame** of `reference/bottom_plate_left.STL`:
+Millimetres, left half, in the frame of `reference/bottom_plate_left.STL`: underside at z = 0, x from the pinky edge to the thumb, y from front to rear. The right half is the mirror image in x.
 
-- **Footprint:** X 0 .. 137.85 (pinky → thumb), Y 0 .. 136.87 (front → rear), plate thickness 2.3 mm.
-- **Pinky edge:** X = 0. **Thumb edge:** X = 137.85.
-- **Front edge:** Y = 0. **Rear edge:** Y = 136.87.
-- The Voyager-right half is the mirror of the left about the X axis.
+Sources:
 
-## ZSA tripod-mount interface (the brick's attachment target)
+- **Plate**: measured from ZSA's bottom plate STL. `tests/test_interface.py` repeats the measurement.
+- **ZSA shells**: the OpenSCAD source behind [ZSA's shell configurator](https://www.zsa.io/navigator/parametric-shells?model=voyager), read December 2026. Its Voyager seat maps to this frame by `x = -u`, `y = v + 64.262`. It states no licence, so its dimensions are used here but none of its code.
+- **Side shell**: measured from `right_navigator_shell.stl` in ZSA's Navigator design files. It maps to this frame by `x = 141.9 - X`, `y = Y + 64.333`, which puts its pegs within 0.05 of the plate's holes. The left file is its mirror image.
+- **Photos**: ZSA's product pictures, scaled by the 30 mm pin square, and pictures of the keyboard this is for.
 
-ZSA ships an official tripod-mount plate (~38 × 38 mm, owned by the designer). It mates centrally to the keyboard via four corner pegs and four diamond-pattern magnets. The brick replicates this same interface on its top face.
+## The Voyager's underside
 
-**Zone center:** (63.10, 81.90) in left-half frame.
-
-### Peg receptacles (verified in STL)
-
-Four small circular features at z ≈ 0.11 mm, Ø ~2.2 mm, on the corners of a **33.26 × 33.26 mm square** around the zone center:
-
-| Position | (X, Y) |
-|---|---|
-| Front-pinky corner | (46.50, 65.30) |
-| Front-thumb corner | (79.70, 65.30) |
-| Rear-thumb corner | (79.70, 98.50) |
-| Rear-pinky corner | (46.50, 98.50) |
-
-The brick's matching pegs are ~Ø 2.15 mm × 1.5 mm tall (slip-fit into the keyboard receptacles).
-
-### Magnets (per the designer's measurements of the ZSA mount plate)
-
-Four magnets, **Ø 5 mm**, in a diamond rotated 45° from the corner-peg square. **Midpoint-to-midpoint distance between opposing magnets ≈ 18 mm**, so each magnet sits at **r = 9 mm** from the zone center, at the four cardinal directions:
-
-| Direction | (X, Y) |
-|---|---|
-| Rear (Y+) | (63.10, 90.90) |
-| Thumb (X+) | (72.10, 81.90) |
-| Front (Y−) | (63.10, 72.90) |
-| Pinky (X−) | (54.10, 81.90) |
-
-These positions are not visible in the bottom-plate STL (magnets are embedded internally, flush with the inner face). Verified geometrically against the designer's measurements of the ZSA tripod-mount plate; depends on the assumption that ZSA placed corresponding magnets in matching positions.
-
-### Central feature
-
-A small (~Ø 3.8 mm) feature at the zone center, likely a tripod-screw recess. The brick top face does not need to engage this — it is irrelevant for the brick's attachment.
-
-### Legacy: magnetic leg sockets (NOT used by the brick)
-
-Two Ø 16.5 mm sockets at (119.24, 13.66) and (105.40, 114.36) accept the stock folding magnetic legs. The brick **replaces** the legs, so these sockets are not engaged.
-
-## Measured posture (user-reported corner heights above the desk)
-
-Mapped from user phrasing to the STL frame:
-
-| Corner | (X, Y) | Z above desk |
+| What | Value | Source |
 |---|---|---|
-| Front-pinky ("front-left") | (0, 0) | 0 mm (touching desk) |
-| Rear-pinky ("rear-left, USB-port") | (0, 136.87) | 17 mm |
-| Front-thumb ("front-right") | (137.85, 0) | 79 mm |
-| Rear-thumb (derived) | (137.85, 136.87) | ~96 mm |
+| Material | Flat steel, 1.0 thick, so a magnet holds anywhere | ZSA, plate |
+| Peg holes, thumb side | Ø4.0 at (105.4, 29.013) and (105.4, 94.013) | Plate |
+| Peg holes, pinky side | Ø4.0 at (10.4, 59.013) and (10.4, 94.013) | Plate |
+| Pegs for them | Ø3.6 × 1.5, 0.25 chamfer | ZSA shells |
+| Tripod pin holes | Ø2.6 on a 30.000 square round (63.099, 81.911) | Plate |
+| Leg sockets | (119.24, 13.66) and (105.40, 114.36) | Plate |
+| Leg magnet pocket | Ø10.3 × 4.75, screw pilot Ø1.68 × 1.8 below | ZSA shells |
+| Tripod mount magnets | Four countersunk rings, about Ø10 | Photo |
 
-## Derived mating plane (in desk frame)
+## The Navigator in its side shell
 
-The keyboard's bottom face lies on the plane through those four corners. Closed form:
+| What | Value |
+|---|---|
+| Under the keyboard | x from 99.4, y 24.0 to 104.2; it fills the thumb-side peg holes |
+| Underside | One flat face, steel bar included: 3.0 below the plate at x = 99.4, falling 1.66° toward the thumb |
+| Ball | Centred on (141.9, 64.3) |
+| Left free | Both leg sockets, the tripod pin holes, the pinky-side peg holes |
 
-```
-z(x, y) = a*x + b*y
-a = 79 / 137.85   ≈ 0.57309
-b = 17 / 136.87   ≈ 0.12421
-```
+So the brick pegs into the pinky-side holes, 1.0 tall because nothing says what is behind the plate there. The shell's pocket is 4.5 deep and touches nothing: ZSA's own mesh clears the brick by at least 0.37. Its long side doubles as a stop, should the board ever slip off the pegs.
 
-- **Tent angle (rotation about Y, front-rear axis):** atan(a) ≈ **29.81°**, thumb-up.
-- **Tilt angle (rotation about X, pinky-thumb axis):** atan(b) ≈ **7.08°**, rear-up.
-- **Plane normal (toward desk):** proportional to (a, b, −1) = (0.57309, 0.12421, −1).
+The ball hangs outside the plate, so the thumb wall runs straight back from the thumb lobe to put a foot near it. A light print then takes over 3 N on the trackpad's edge before it tips; with the plain outline it was about 2.
 
-## Mating-pad heights in posture
+## The Navigator at the thumb
 
-The brick's top mating pad sits on the keyboard's bottom plane at the tripod-mount zone center and corners. Z above desk at each:
+The ring's bore, keys and nub follow the ZSA shells. Slice by slice, they agree with ZSA's own ring to within 0.06 mm over the height that holds the core. The wall is 3.0 thick instead of 1.9.
 
-- **Zone center** (63.10, 81.90): z = 0.57309 · 63.10 + 0.12421 · 81.90 ≈ **46.2 mm**
-- Front-pinky corner (46.50, 65.30): z ≈ **34.8 mm**
-- Front-thumb corner (79.70, 65.30): z ≈ **53.8 mm**
-- Rear-thumb corner (79.70, 98.50): z ≈ **57.9 mm**
-- Rear-pinky corner (46.50, 98.50) z ≈ **38.9 mm**
+ZSA's shell only tents. Ours also tilts, which brings the board toward the ball, so the ring moves 0.28 toward the pinky and 0.62 forward for each degree of tilt. `tests/test_navigator.py` checks that it stays clear.
 
-The mating pad (~38 × 38 mm) sits on a tilted plane at these heights and tapers down on a tapered pedestal to the wider desk-contact base.
+`model=thumb` in ZSA's configurator is the **Moonlander** shell. The Voyager's is `model=voyager`.
 
-## Bumper feet pattern (Brick's bottom face)
+## What the first version had wrong
 
-Four feet, 5 mm inset from each Brick corner, suitable for 3M Bumpon SJ5012 (Ø 10 mm).
+| | Was | Is |
+|---|---|---|
+| Tent angle from 79 mm of rise | atan(79 / 137.85) = 29.8° | The width is the hypotenuse: asin gives 35.0° |
+| Corners used for the heights | (0, 0) and others where there is no keyboard | The real corners, such as (0, 46.6) |
+| Lowest pinky corner | 5.7 above the desk, meant to touch | 0.5 |
+| Pegs | 1.5 tall in the 1.0 deep tripod holes | In ZSA's Ø4.0 peg holes |
+| Peg square in the docs | 33.26 | 30.000 |
+| Tripod mount magnets | Ø5, to match hidden magnets | About Ø10, on plain steel |
+| 3M SJ5012 foot | Ø10 × 2 | Ø12.7 × 3.5 |
+| Hollow for printing | 36 % of it lay outside the outline and opened the walls | Solid; the slicer's infill does the job |
+| STL files | Not watertight | Watertight, tested |
 
-## Right-half mirror
+## The posture
 
-To produce the right Brick, mirror everything about X (in the **Voyager-pair** frame where the two halves meet at the user's centerline). The footprint, sockets, and corner-height pattern flip; sign of `a` flips, `b` stays.
+The heights measured on the desk were 0 (front pinky), 17 (rear pinky) and 79 (front thumb). At the plate's real corners that means **38° tent and 11° tilt**, the defaults. They give 0.5, 17.3 and 79.6. The 30° in ZSA's configurator, with the first version's 7.1° tilt, gives 0.5, 11 and 66; it is tested too.
